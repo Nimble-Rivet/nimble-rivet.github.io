@@ -24,8 +24,11 @@
 | Matcholio | `/privacy-matcholio.html` | `/en-privacy-matcholio.html` |
 | PaintScanner | `/privacy-paintscanner.html` | `/en-privacy-paintscanner.html` |
 | Scoop Story | `/privacy-scoopstory.html` | `/en-privacy-scoopstory.html` |
+| Ribbon Rush | `/privacy-ribbonrush.html` | `/en-privacy-ribbonrush.html` |
 | Cat Nap | `/privacy-catnap.html` | `/en-privacy-catnap.html` |
 | Сайт и поддержка | `/privacy-site.html` | `/en-privacy-site.html` |
+
+Политика Ribbon Rush 0.2.0 также доступна на [французском](fr-privacy-ribbonrush.html), [немецком](de-privacy-ribbonrush.html) и [испанском](es-privacy-ribbonrush.html). При обновлении политики измените все пять файлов `policy-ribbonrush.*.md` и запустите генерацию и проверку.
 
 Политики доступны напрямую, без JavaScript, авторизации и скачивания файлов. Ссылки для Play Console начинают работать только после успешной публикации сайта. Текст PaintScanner соответствует версии 0.64-native (64), Scoop Story — 0.2.0. Остальные политики проверены по состоянию исходников на 29 октября 2026 года. При изменении обработки данных их необходимо обновлять.
 
