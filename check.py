@@ -8,11 +8,14 @@ import re
 
 ROOT=Path(__file__).resolve().parent
 DOMAIN='nimble-rivet.github.io'
+CLINKLOCK={lang:('' if lang=='ru' else lang+'-')+'privacy-clinklock.html'
+           for lang in ('ru','en','fr','de','es')}
 
 class Page(HTMLParser):
  def __init__(self,text):
   super().__init__(convert_charrefs=True)
   self.ids=set();self.duplicate_ids=[];self.refs=[];self.h1=0;self.lang=None;self.images=[];self.runtime_scripts=[]
+  self.canonical=[];self.alternates={};self.languages={};self.current=[]
   self.feed(text)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
@@ -20,6 +23,11 @@ class Page(HTMLParser):
    if a['id'] in self.ids:self.duplicate_ids.append(a['id'])
    self.ids.add(a['id'])
   if tag=='html':self.lang=a.get('lang')
+  if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+  if tag=='link' and a.get('rel')=='alternate':self.alternates[a.get('hreflang')]=a.get('href')
+  if tag=='a' and 'hreflang' in a:
+   self.languages[a['hreflang']]=a.get('href')
+   if a.get('aria-current')=='page':self.current.append(a['hreflang'])
   if tag=='h1':self.h1+=1
   if tag=='img':self.images.append(a)
   if tag=='script' and a.get('type')!='application/ld+json':self.runtime_scripts.append(a)
@@ -41,7 +49,7 @@ def main():
  for p,page in pages.items():
   label=str(p.relative_to(ROOT))
   if page.h1!=1:errors.append(f'{label}: expected one h1, got {page.h1}')
-  if page.lang not in ('ru','en'):errors.append(f'{label}: missing language')
+  if page.lang not in ('ru','en') and CLINKLOCK.get(page.lang)!=label:errors.append(f'{label}: missing or incorrect language')
   if page.duplicate_ids:errors.append(f'{label}: duplicate IDs {page.duplicate_ids}')
   if page.runtime_scripts:errors.append(f'{label}: unexpected runtime JavaScript')
   for im in page.images:
@@ -52,20 +60,41 @@ def main():
    checked+=1
    if not dest.exists():errors.append(f'{label}: missing {ref}')
    elif anchor and dest in pages and anchor not in pages[dest].ids:errors.append(f'{label}: missing fragment {ref}')
+ sitemap=[]
  for item in ET.parse(ROOT/'sitemap.xml').getroot():
   url=item.find('{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text
+  sitemap.append(url)
   dest,_=target(url,ROOT/'index.html')
   if not dest or not dest.exists():errors.append(f'sitemap: missing {url}')
  css=(ROOT/'style.css').read_text()
  for value in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css):
   if not (ROOT/value).is_file():errors.append(f'CSS asset missing: {value}')
  for lang in ('ru','en'):
-  for app in ('retendly','listback','matcholio','paintscanner','site'):
+  for app in ('retendly','listback','matcholio','site'):
    p=ROOT/(('en-' if lang=='en' else '')+'privacy-'+app+'.html')
    source=p.read_text()
    for required in ('Nimble Rivet','nimblerivet@gmail.com'):
     if required not in source:errors.append(f'{p.relative_to(ROOT)}: missing {required}')
- if len(pages)!=15:errors.append(f'Expected 15 HTML pages; got {len(pages)}')
+ switches={lang:'/'+name for lang,name in CLINKLOCK.items()}
+ alternates={lang:'https://'+DOMAIN+link for lang,link in switches.items()}
+ alternates['x-default']=alternates['ru']
+ for lang,name in CLINKLOCK.items():
+  path=ROOT/name
+  if path not in pages:
+   errors.append(f'Missing policy {name}')
+   continue
+  page=pages[path]
+  if page.lang!=lang or page.current!=[lang]:errors.append(f'{name}: incorrect language selection')
+  if page.canonical!=[alternates[lang]]:errors.append(f'{name}: incorrect canonical URL')
+  if page.alternates!=alternates or page.languages!=switches:errors.append(f'{name}: wrong translation links')
+  if sitemap.count(alternates[lang])!=1:errors.append(f'{name}: missing or duplicate sitemap link')
+  if lang in ('ru','en'):
+   index=ROOT/('privacy.html' if lang=='ru' else 'en-privacy.html')
+   if index not in pages or switches[lang] not in pages[index].refs:errors.append(f'{name}: missing privacy index link')
+  article=path.read_text().split('<article')[-1].split('</article>')[0]
+  for required in ('ClinkLock 0.13.0','Nimble Rivet','mailto:nimblerivet@gmail.com'):
+   if required not in article:errors.append(f'{name}: missing {required}')
+ if len(pages)!=13+len(CLINKLOCK):errors.append(f'Expected {13+len(CLINKLOCK)} HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))
  print(f'PASS: {len(pages)} pages; {checked} internal links/assets; sitemap, image descriptions, policies, language attributes and headings.')
 
