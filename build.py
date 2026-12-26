@@ -80,6 +80,9 @@ APPS = [
   'screen':{'ru':'matcholio-screen.webp','en':'matcholio-screen.webp'},'screen_lang':{'ru':'en','en':'en'}}
 ]
 
+# Include guides with a public policy even before their store listing is available.
+POLICIES = [(app['slug'], app['name']) for app in APPS] + [('paintscanner','PaintScanner')]
+
 def route(lang, tail=''):
 
  if tail.endswith('.html'):return '/'+tail
@@ -88,6 +91,7 @@ def route(lang, tail=''):
  return '/'+prefix+tail.strip('/').replace('/','-')+'.html'
 
 def inline(value):
+ value=value.replace(f'[{EMAIL}](mailto:{EMAIL})',EMAIL)
  value=html.escape(value,quote=True)
  value=re.sub(r'https://[^\s<]+',lambda m:'<a href="'+m[0].rstrip('.,')+'">'+m[0].rstrip('.,')+'</a>'+m[0][len(m[0].rstrip('.,')):],value)
  value=re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',value)
@@ -139,6 +143,10 @@ def render_policy(lang,slug):
  for block in blocks:
   if block.startswith('## '):
    heading=block[3:].strip();anchor=f'section-{len(sections)+1}';sections.append((anchor,heading));content.append(f'<h2 id="{anchor}">{inline(heading)}</h2>')
+  elif block.startswith('- ') or re.match(r'^1[.] ',block):
+   tag='ul' if block.startswith('- ') else 'ol'
+   items=[inline(re.sub(r'^(?:-|[0-9]+[.]) ', '', line)) for line in block.splitlines()]
+   content.append(f'<{tag}>'+''.join(f'<li>{item}</li>' for item in items)+f'</{tag}>')
   else:content.append('<p>'+inline(' '.join(block.splitlines()))+'</p>')
  c=COPY[lang];r=route(lang);tail=f'privacy/{slug}/'
  toc=''.join(f'<li><a href="#{anchor}">{html.escape(h)}</a></li>' for anchor,h in sections)
@@ -147,7 +155,7 @@ def render_policy(lang,slug):
 
 def privacy_index(lang):
  c=COPY[lang];r=route(lang);cards=[]
- for slug,name in [(a['slug'],a['name']) for a in APPS]+[('site',c['website_privacy'])]:
+ for slug,name in POLICIES+[('site',c['website_privacy'])]:
   cards.append(f'<a class="policy-card" href="{route(lang, 'privacy/'+slug+'/')}"><h2>{name}</h2><p>{c["legal_site"] if slug=="site" else c["legal_app"]}</p><span class="arrow" aria-hidden="true">↗</span></a>')
  body=f'<main id="main"><div class="wrap"><section class="legal-hero"><a class="back-link" href="{r}">← {c["back"]}</a><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{c["legal_label"]}</p><h1>{c["privacy"]}</h1><p class="legal-lead">{c["legal_intro"]}</p></section><div class="policy-grid">{"".join(cards)}</div></div></main>'
  write(route(lang,'privacy/').lstrip('/'),shell(lang,'privacy/',c['privacy']+' — Nimble Rivet',c['legal_intro'],body))
@@ -155,15 +163,15 @@ def privacy_index(lang):
 def main():
  for lang in ('ru','en'):
   home(lang);privacy_index(lang)
-  for slug in ('retendly','listback','matcholio','site'):render_policy(lang,slug)
+  for slug,_ in POLICIES+[('site','')]:render_policy(lang,slug)
  c=COPY['ru'];body=f'<main id="main" class="wrap not-found"><p class="eyebrow">Nimble Rivet / 404</p><h1>{c["not_found"]}</h1><p>{c["not_found_text"]}</p><a class="button" href="/">{c["back"]} →</a><p lang="en" style="margin-top:24px">Page not found. <a href="/en.html">Visit the English home page</a>.</p></main>'
  error_page=shell('ru','404.html','Страница не найдена — Nimble Rivet',c['not_found_text'],body).replace('<meta name="theme-color"','<meta name="robots" content="noindex"><meta name="theme-color"').replace('href="/en/404.html"','href="/en.html"')
  error_page=re.sub(r'<link rel="alternate"[^>]*>','',error_page)
  write('404.html',error_page)
- urls=[ORIGIN+route(l,t) for l in ('ru','en') for t in ('','privacy/','privacy/retendly/','privacy/listback/','privacy/matcholio/','privacy/site/')]
+ urls=[ORIGIN+route(l,t) for l in ('ru','en') for t in ['','privacy/']+[f'privacy/{slug}/' for slug,_ in POLICIES]+['privacy/site/']]
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in urls)+'</urlset>\n')
  write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
  write('.nojekyll','')
- print('Built 12 pages and 404.html, sitemap.xml, robots.txt.')
+ print(f'Built {len(urls)} pages and 404.html, sitemap.xml, robots.txt.')
 
 if __name__=='__main__':main()

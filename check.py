@@ -60,12 +60,12 @@ def main():
  for value in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css):
   if not (ROOT/value).is_file():errors.append(f'CSS asset missing: {value}')
  for lang in ('ru','en'):
-  for app in ('retendly','listback','matcholio','site'):
+  for app in ('retendly','listback','matcholio','paintscanner','site'):
    p=ROOT/(('en-' if lang=='en' else '')+'privacy-'+app+'.html')
    source=p.read_text()
    for required in ('Nimble Rivet','nimblerivet@gmail.com'):
     if required not in source:errors.append(f'{p.relative_to(ROOT)}: missing {required}')
- if len(pages)!=13:errors.append(f'Expected 13 HTML pages; got {len(pages)}')
+ if len(pages)!=15:errors.append(f'Expected 15 HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))
  print(f'PASS: {len(pages)} pages; {checked} internal links/assets; sitemap, image descriptions, policies, language attributes and headings.')
 

@@ -22,9 +22,10 @@
 | Retendly | `/privacy-retendly.html` | `/en-privacy-retendly.html` |
 | Listback | `/privacy-listback.html` | `/en-privacy-listback.html` |
 | Matcholio | `/privacy-matcholio.html` | `/en-privacy-matcholio.html` |
+| PaintScanner | `/privacy-paintscanner.html` | `/en-privacy-paintscanner.html` |
 | Сайт и поддержка | `/privacy-site.html` | `/en-privacy-site.html` |
 
-Политики доступны напрямую, без JavaScript, авторизации и скачивания файлов. Ссылки для Play Console начинают работать только после успешной публикации сайта. Политики проверены по состоянию исходников приложений на 29 октября 2026 года. При изменении обработки данных их необходимо обновлять.
+Политики доступны напрямую, без JavaScript, авторизации и скачивания файлов. Ссылки для Play Console начинают работать только после успешной публикации сайта. Текст PaintScanner соответствует версии 0.64-native (64). Остальные политики проверены по состоянию исходников на 29 октября 2026 года. При изменении обработки данных их необходимо обновлять.
 
 ## Редактирование
 
