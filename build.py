@@ -62,9 +62,11 @@ COPY = {
  }
 }
 
-# Only the ClinkLock policy has five translations. The studio and its
+# Game policies are available in five languages. The studio and its
 # policy directory stay bilingual, with English links for FR, DE and ES.
-CLINKLOCK_LANGS=('ru','en','fr','de','es')
+GAME_LANGS=('ru','en','fr','de','es')
+GAMES=[('clinklock','ClinkLock'),('shelltown','Shell Town')]
+GAME_ROUTES={f'privacy/{slug}/' for slug,_ in GAMES}
 LOCALES={'ru':'ru_RU','en':'en_US','fr':'fr_FR','de':'de_DE','es':'es_ES'}
 COPY.update({
  'fr': {'apps':'Applications','about':'Le studio','contact':'Contact','privacy':'Confidentialité',
@@ -99,7 +101,7 @@ APPS = [
 def route(lang, tail=''):
 
  if tail.endswith('.html'):return '/'+tail
- if tail!='privacy/clinklock/' and lang not in ('ru','en'):lang='en'
+ if tail not in GAME_ROUTES and lang not in ('ru','en'):lang='en'
  prefix='' if lang=='ru' else lang+'-'
  if not tail:return '/en.html' if lang=='en' else '/'
  return '/'+prefix+tail.strip('/').replace('/','-')+'.html'
@@ -117,7 +119,7 @@ def write(path,text):
 
 def shell(lang,tail,title,description,body,home=False):
  c=COPY[lang];r=route(lang);canonical=ORIGIN+route(lang,tail)
- languages=CLINKLOCK_LANGS if tail=='privacy/clinklock/' else ('ru','en')
+ languages=GAME_LANGS if tail in GAME_ROUTES else ('ru','en')
  language='<span aria-hidden="true">/</span>'.join(f'<a href="{route(l,tail) if tail!="404.html" else route(l)}" lang="{l}" hreflang="{l}"'+(' aria-current="page"' if l==lang else '')+f'>{l.upper()}</a>' for l in languages)
  alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{ORIGIN+route(l,tail)}">' for l in languages)
  nav_style=' style="flex-wrap:wrap"' if len(languages)>2 else ''
@@ -173,13 +175,13 @@ def render_policy(lang,slug):
  write(route(lang,tail).lstrip('/'),shell(lang,tail,title+' — Nimble Rivet',title+'. '+EMAIL,body))
 
 # These policies are available in Russian and English, including pre-release apps.
-POLICIES = [(app['slug'],app['name']) for app in APPS]+[('paintscanner','PaintScanner'),('railyard','Rail Yard'),('scoopstory','Scoop Story')]
+POLICIES = [(app['slug'],app['name']) for app in APPS]+[('paintscanner','PaintScanner'),('railyard','Rail Yard')]
 
 def privacy_index(lang):
  c=COPY[lang];r=route(lang);cards=[]
  game_summary='Прогресс игры, настройки и удаление данных на устройстве.' if lang=='ru' else 'Game progress, settings and deleting data on your device.'
- for slug,name in POLICIES+[('clinklock','ClinkLock'),('site',c['website_privacy'])]:
-  summary={'site':c['legal_site'],'clinklock':game_summary,'railyard':game_summary,'scoopstory':game_summary}.get(slug,c['legal_app'])
+ for slug,name in POLICIES+GAMES+[('site',c['website_privacy'])]:
+  summary=game_summary if slug=='railyard' or (slug,name) in GAMES else (c['legal_site'] if slug=='site' else c['legal_app'])
   href=route(lang,'privacy/'+slug+'/')
   cards.append(f'<a class="policy-card" href="{href}"><h2>{name}</h2><p>{summary}</p><span class="arrow" aria-hidden="true">↗</span></a>')
  body=f'<main id="main"><div class="wrap"><section class="legal-hero"><a class="back-link" href="{r}">← {c["back"]}</a><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{c["legal_label"]}</p><h1>{c["privacy"]}</h1><p class="legal-lead">{c["legal_intro"]}</p></section><div class="policy-grid">{"".join(cards)}</div></div></main>'
@@ -189,13 +191,14 @@ def main():
  for lang in ('ru','en'):
   home(lang);privacy_index(lang)
   for slug,_ in POLICIES+[('site','')]:render_policy(lang,slug)
- for lang in CLINKLOCK_LANGS:render_policy(lang,'clinklock')
+ for slug,_ in GAMES:
+  for lang in GAME_LANGS:render_policy(lang,slug)
  c=COPY['ru'];body=f'<main id="main" class="wrap not-found"><p class="eyebrow">Nimble Rivet / 404</p><h1>{c["not_found"]}</h1><p>{c["not_found_text"]}</p><a class="button" href="/">{c["back"]} →</a><p lang="en" style="margin-top:24px">Page not found. <a href="/en.html">Visit the English home page</a>.</p></main>'
  error_page=shell('ru','404.html','Страница не найдена — Nimble Rivet',c['not_found_text'],body).replace('<meta name="theme-color"','<meta name="robots" content="noindex"><meta name="theme-color"').replace('href="/en/404.html"','href="/en.html"')
  error_page=re.sub(r'<link rel="alternate"[^>]*>','',error_page)
  write('404.html',error_page)
  urls=[ORIGIN+route(l,t) for l in ('ru','en') for t in ['','privacy/']+[f'privacy/{slug}/' for slug,_ in POLICIES]+['privacy/site/']]
- urls.extend(ORIGIN+route(l,'privacy/clinklock/') for l in CLINKLOCK_LANGS)
+ urls.extend(ORIGIN+route(l,f'privacy/{slug}/') for slug,_ in GAMES for l in GAME_LANGS)
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in urls)+'</urlset>\n')
  write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n')
  write('.nojekyll','')
