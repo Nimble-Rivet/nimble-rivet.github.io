@@ -24,6 +24,7 @@
 | Matcholio | `/privacy-matcholio.html` | `/en-privacy-matcholio.html` |
 | PaintScanner | `/privacy-paintscanner.html` | `/en-privacy-paintscanner.html` |
 | Scoop Story | `/privacy-scoopstory.html` | `/en-privacy-scoopstory.html` |
+| Dino Dig | `/privacy-dinodig.html` | `/en-privacy-dinodig.html` |
 | Ribbon Rush | `/privacy-ribbonrush.html` | `/en-privacy-ribbonrush.html` |
 | Cat Nap | `/privacy-catnap.html` | `/en-privacy-catnap.html` |
 | Stamp Factory | `/privacy-stampfactory.html` | `/en-privacy-stampfactory.html` |

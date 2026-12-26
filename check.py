@@ -76,7 +76,7 @@ def main():
    source=p.read_text()
    for required in ('Nimble Rivet','nimblerivet@gmail.com'):
     if required not in source:errors.append(f'{p.relative_to(ROOT)}: missing {required}')
- bilingual={'paintscanner':'PaintScanner','scoopstory':'Scoop Story 0.2.0'}
+ bilingual={'paintscanner':'PaintScanner','scoopstory':'Scoop Story 0.2.0','dinodig':'Dino Dig 0.2.0'}
  for slug,product in bilingual.items():
   links={'ru':f'/privacy-{slug}.html','en':f'/en-privacy-{slug}.html'}
   urls={lang:'https://'+DOMAIN+link for lang,link in links.items()}
