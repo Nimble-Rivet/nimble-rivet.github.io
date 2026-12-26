@@ -70,7 +70,7 @@ def main():
  for value in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css):
   if not (ROOT/value).is_file():errors.append(f'CSS asset missing: {value}')
  for lang in ('ru','en'):
-  for app in ('retendly','listback','matcholio','site'):
+  for app in ('retendly','listback','matcholio','paintscanner','site'):
    p=ROOT/(('en-' if lang=='en' else '')+'privacy-'+app+'.html')
    source=p.read_text()
    for required in ('Nimble Rivet','nimblerivet@gmail.com'):
@@ -94,7 +94,7 @@ def main():
   article=path.read_text().split('<article')[-1].split('</article>')[0]
   for required in ('ClinkLock 0.13.0','Nimble Rivet','mailto:nimblerivet@gmail.com'):
    if required not in article:errors.append(f'{name}: missing {required}')
- if len(pages)!=13+len(CLINKLOCK):errors.append(f'Expected {13+len(CLINKLOCK)} HTML pages; got {len(pages)}')
+ if len(pages)!=15+len(CLINKLOCK):errors.append(f'Expected {15+len(CLINKLOCK)} HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))
  print(f'PASS: {len(pages)} pages; {checked} internal links/assets; sitemap, image descriptions, policies, language attributes and headings.')
 
