@@ -65,7 +65,7 @@ COPY = {
 # Game policies are available in five languages. The studio and its
 # policy directory stay bilingual, with English links for FR, DE and ES.
 GAME_LANGS=('ru','en','fr','de','es')
-GAMES=[('clinklock','ClinkLock'),('shelltown','Shell Town'),('foldhome','Fold Home'),('ribbonrush','Ribbon Rush'),('dewgarden','Dew Garden'),('catnap','Cat Nap')]
+GAMES=[('clinklock','ClinkLock'),('shelltown','Shell Town'),('catnap','Cat Nap'),('stampfactory','Stamp Factory'),('foldhome','Fold Home'),('ribbonrush','Ribbon Rush'),('dewgarden','Dew Garden')]
 GAME_ROUTES={f'privacy/{slug}/' for slug,_ in GAMES}
 LOCALES={'ru':'ru_RU','en':'en_US','fr':'fr_FR','de':'de_DE','es':'es_ES'}
 COPY.update({
