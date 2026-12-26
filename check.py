@@ -70,11 +70,29 @@ def main():
  for value in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css):
   if not (ROOT/value).is_file():errors.append(f'CSS asset missing: {value}')
  for lang in ('ru','en'):
-  for app in ('retendly','listback','matcholio','paintscanner','site'):
+  for app in ('retendly','listback','matcholio','site'):
    p=ROOT/(('en-' if lang=='en' else '')+'privacy-'+app+'.html')
    source=p.read_text()
    for required in ('Nimble Rivet','nimblerivet@gmail.com'):
     if required not in source:errors.append(f'{p.relative_to(ROOT)}: missing {required}')
+ ps={'ru':'/privacy-paintscanner.html','en':'/en-privacy-paintscanner.html'}
+ ps_urls={lang:'https://'+DOMAIN+link for lang,link in ps.items()}
+ for lang,link in ps.items():
+  path=ROOT/link.lstrip('/')
+  page=pages.get(path)
+  if page is None:
+   errors.append(f'Missing policy {link}')
+   continue
+  if page.lang!=lang or page.current!=[lang] or page.languages!=ps:
+   errors.append(f'{link}: incorrect language selection or switch')
+  if page.canonical!=[ps_urls[lang]] or page.alternates!={**ps_urls,'x-default':ps_urls['ru']}:
+   errors.append(f'{link}: incorrect canonical or translation link')
+  index=ROOT/('privacy.html' if lang=='ru' else 'en-privacy.html')
+  if index not in pages or link not in pages[index].refs:errors.append(f'{link}: missing privacy index link')
+  if sitemap.count(ps_urls[lang])!=1:errors.append(f'{link}: missing or duplicate sitemap link')
+  article=path.read_text().split('<article')[-1].split('</article>')[0]
+  for required in ('PaintScanner','Nimble Rivet','mailto:nimblerivet@gmail.com'):
+   if required not in article:errors.append(f'{link}: missing {required}')
  switches={lang:'/'+name for lang,name in CLINKLOCK.items()}
  alternates={lang:'https://'+DOMAIN+link for lang,link in switches.items()}
  alternates['x-default']=alternates['ru']
@@ -94,7 +112,7 @@ def main():
   article=path.read_text().split('<article')[-1].split('</article>')[0]
   for required in ('ClinkLock 0.13.0','Nimble Rivet','mailto:nimblerivet@gmail.com'):
    if required not in article:errors.append(f'{name}: missing {required}')
- if len(pages)!=15+len(CLINKLOCK):errors.append(f'Expected {15+len(CLINKLOCK)} HTML pages; got {len(pages)}')
+ if len(pages)!=13+len(ps)+len(CLINKLOCK):errors.append(f'Expected {13+len(ps)+len(CLINKLOCK)} HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))
  print(f'PASS: {len(pages)} pages; {checked} internal links/assets; sitemap, image descriptions, policies, language attributes and headings.')
 

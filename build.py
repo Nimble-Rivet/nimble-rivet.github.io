@@ -96,9 +96,6 @@ APPS = [
   'screen':{'ru':'matcholio-screen.webp','en':'matcholio-screen.webp'},'screen_lang':{'ru':'en','en':'en'}}
 ]
 
-# Include guides with a public policy even before their store listing is available.
-POLICIES = [(app['slug'], app['name']) for app in APPS] + [('paintscanner','PaintScanner')]
-
 def route(lang, tail=''):
 
  if tail.endswith('.html'):return '/'+tail
@@ -174,6 +171,9 @@ def render_policy(lang,slug):
  toc=''.join(f'<li><a href="#{anchor}">{html.escape(h)}</a></li>' for anchor,h in sections)
  body=f'''<main id="main"><div class="wrap"><section class="legal-hero"><a class="back-link" href="{route(lang,'privacy/')}">← {c['privacy']}</a><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Nimble Rivet</p><h1>{html.escape(title)}</h1></section><div class="legal-layout"><aside class="legal-toc" aria-label="{c['toc']}"><strong>{c['toc']}</strong><ol>{toc}</ol></aside><article class="legal-content" aria-label="{html.escape(title,quote=True)}">{''.join(content)}</article></div></div></main>'''
  write(route(lang,tail).lstrip('/'),shell(lang,tail,title+' — Nimble Rivet',title+'. '+EMAIL,body))
+
+# These policies are available in Russian and English, including pre-release apps.
+POLICIES = [(app['slug'],app['name']) for app in APPS]+[('paintscanner','PaintScanner')]
 
 def privacy_index(lang):
  c=COPY[lang];r=route(lang);cards=[]
