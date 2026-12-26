@@ -27,11 +27,14 @@
 | Ribbon Rush | `/privacy-ribbonrush.html` | `/en-privacy-ribbonrush.html` |
 | Cat Nap | `/privacy-catnap.html` | `/en-privacy-catnap.html` |
 | Stamp Factory | `/privacy-stampfactory.html` | `/en-privacy-stampfactory.html` |
+| Nesties | `/privacy-nesties.html` | `/en-privacy-nesties.html` |
 | Сайт и поддержка | `/privacy-site.html` | `/en-privacy-site.html` |
 
 Политика Ribbon Rush 0.2.0 также доступна на [французском](fr-privacy-ribbonrush.html), [немецком](de-privacy-ribbonrush.html) и [испанском](es-privacy-ribbonrush.html). При обновлении политики измените все пять файлов `policy-ribbonrush.*.md` и запустите генерацию и проверку.
 
 Для Stamp Factory 0.1.0 доступны также [французский](fr-privacy-stampfactory.html), [немецкий](de-privacy-stampfactory.html) и [испанский](es-privacy-stampfactory.html) переводы.
+
+Политика Nesties 0.1.0 (1) также доступна на французском (`/fr-privacy-nesties.html`), немецком (`/de-privacy-nesties.html`) и испанском (`/es-privacy-nesties.html`) языках.
 
 Политики доступны напрямую, без JavaScript, авторизации и скачивания файлов. Ссылки для Play Console начинают работать только после успешной публикации сайта. Текст PaintScanner соответствует версии 0.64-native (64), Scoop Story — 0.2.0. Остальные политики проверены по состоянию исходников на 29 октября 2026 года. При изменении обработки данных их необходимо обновлять.
 
