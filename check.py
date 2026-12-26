@@ -93,6 +93,24 @@ def main():
   article=path.read_text().split('<article')[-1].split('</article>')[0]
   for required in ('PaintScanner','Nimble Rivet','mailto:nimblerivet@gmail.com'):
    if required not in article:errors.append(f'{link}: missing {required}')
+ rail={'ru':'/privacy-railyard.html','en':'/en-privacy-railyard.html'}
+ rail_urls={lang:'https://'+DOMAIN+link for lang,link in rail.items()}
+ for lang,link in rail.items():
+  path=ROOT/link.lstrip('/')
+  page=pages.get(path)
+  if page is None:
+   errors.append(f'Missing policy {link}')
+   continue
+  if page.lang!=lang or page.current!=[lang] or page.languages!=rail:
+   errors.append(f'{link}: incorrect language selection or switch')
+  if page.canonical!=[rail_urls[lang]] or page.alternates!={**rail_urls,'x-default':rail_urls['ru']}:
+   errors.append(f'{link}: incorrect canonical or translation link')
+  index=ROOT/('privacy.html' if lang=='ru' else 'en-privacy.html')
+  if index not in pages or link not in pages[index].refs:errors.append(f'{link}: missing privacy index link')
+  if sitemap.count(rail_urls[lang])!=1:errors.append(f'{link}: missing or duplicate sitemap link')
+  article=path.read_text().split('<article')[-1].split('</article>')[0]
+  for required in ('Rail Yard','Nimble Rivet','mailto:nimblerivet@gmail.com'):
+   if required not in article:errors.append(f'{link}: missing {required}')
  switches={lang:'/'+name for lang,name in CLINKLOCK.items()}
  alternates={lang:'https://'+DOMAIN+link for lang,link in switches.items()}
  alternates['x-default']=alternates['ru']
@@ -112,7 +130,7 @@ def main():
   article=path.read_text().split('<article')[-1].split('</article>')[0]
   for required in ('ClinkLock 0.14.1','Nimble Rivet','mailto:nimblerivet@gmail.com'):
    if required not in article:errors.append(f'{name}: missing {required}')
- if len(pages)!=13+len(ps)+len(CLINKLOCK):errors.append(f'Expected {13+len(ps)+len(CLINKLOCK)} HTML pages; got {len(pages)}')
+ if len(pages)!=13+len(ps)+len(rail)+len(CLINKLOCK):errors.append(f'Expected {13+len(ps)+len(rail)+len(CLINKLOCK)} HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))
  print(f'PASS: {len(pages)} pages; {checked} internal links/assets; sitemap, image descriptions, policies, language attributes and headings.')
 

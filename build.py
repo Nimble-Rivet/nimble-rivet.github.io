@@ -173,13 +173,13 @@ def render_policy(lang,slug):
  write(route(lang,tail).lstrip('/'),shell(lang,tail,title+' — Nimble Rivet',title+'. '+EMAIL,body))
 
 # These policies are available in Russian and English, including pre-release apps.
-POLICIES = [(app['slug'],app['name']) for app in APPS]+[('paintscanner','PaintScanner')]
+POLICIES = [(app['slug'],app['name']) for app in APPS]+[('paintscanner','PaintScanner'),('railyard','Rail Yard')]
 
 def privacy_index(lang):
  c=COPY[lang];r=route(lang);cards=[]
  game_summary='Прогресс игры, настройки и удаление данных на устройстве.' if lang=='ru' else 'Game progress, settings and deleting data on your device.'
  for slug,name in POLICIES+[('clinklock','ClinkLock'),('site',c['website_privacy'])]:
-  summary={'site':c['legal_site'],'clinklock':game_summary}.get(slug,c['legal_app'])
+  summary={'site':c['legal_site'],'clinklock':game_summary,'railyard':game_summary}.get(slug,c['legal_app'])
   href=route(lang,'privacy/'+slug+'/')
   cards.append(f'<a class="policy-card" href="{href}"><h2>{name}</h2><p>{summary}</p><span class="arrow" aria-hidden="true">↗</span></a>')
  body=f'<main id="main"><div class="wrap"><section class="legal-hero"><a class="back-link" href="{r}">← {c["back"]}</a><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{c["legal_label"]}</p><h1>{c["privacy"]}</h1><p class="legal-lead">{c["legal_intro"]}</p></section><div class="policy-grid">{"".join(cards)}</div></div></main>'
