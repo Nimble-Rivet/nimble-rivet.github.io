@@ -8,7 +8,7 @@ import re
 
 ROOT=Path(__file__).resolve().parent
 DOMAIN='nimble-rivet.github.io'
-GAMES={'clinklock':'ClinkLock 0.14.1','shelltown':'Shell Town 0.2.0'}
+GAMES={'clinklock':'ClinkLock 0.14.1','shelltown':'Shell Town 0.2.0','foldhome':'Fold Home 0.1.0'}
 GAME_PAGES={slug:{lang:('' if lang=='ru' else lang+'-')+f'privacy-{slug}.html'
            for lang in ('ru','en','fr','de','es')} for slug in GAMES}
 
