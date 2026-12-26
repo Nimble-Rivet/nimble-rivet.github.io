@@ -24,9 +24,12 @@
 | Matcholio | `/privacy-matcholio.html` | `/en-privacy-matcholio.html` |
 | PaintScanner | `/privacy-paintscanner.html` | `/en-privacy-paintscanner.html` |
 | Scoop Story | `/privacy-scoopstory.html` | `/en-privacy-scoopstory.html` |
+| Ribbon Rush | `/privacy-ribbonrush.html` | `/en-privacy-ribbonrush.html` |
 | Cat Nap | `/privacy-catnap.html` | `/en-privacy-catnap.html` |
 | Stamp Factory | `/privacy-stampfactory.html` | `/en-privacy-stampfactory.html` |
 | Сайт и поддержка | `/privacy-site.html` | `/en-privacy-site.html` |
+
+Политика Ribbon Rush 0.2.0 также доступна на [французском](fr-privacy-ribbonrush.html), [немецком](de-privacy-ribbonrush.html) и [испанском](es-privacy-ribbonrush.html). При обновлении политики измените все пять файлов `policy-ribbonrush.*.md` и запустите генерацию и проверку.
 
 Для Stamp Factory 0.1.0 доступны также [французский](fr-privacy-stampfactory.html), [немецкий](de-privacy-stampfactory.html) и [испанский](es-privacy-stampfactory.html) переводы.
 
