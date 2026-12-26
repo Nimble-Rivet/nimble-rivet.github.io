@@ -1,6 +1,6 @@
 # Datenschutzerklärung für ClinkLock
 
-**ClinkLock 0.13.0** · **Nimble Rivet**
+**ClinkLock 0.14.1** · **Nimble Rivet**
 
 ClinkLock funktioniert offline. Nimble Rivet erhebt, übermittelt oder verkauft über das Spiel keine personenbezogenen Daten und gibt keine an Dritte weiter. Es gibt keine Konten, Analysedienste oder Werbenetzwerke. Das Spiel nutzt keine Werbe-ID.
 

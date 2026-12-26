@@ -1,6 +1,6 @@
 # ClinkLock privacy policy
 
-**ClinkLock 0.13.0** · **Nimble Rivet**
+**ClinkLock 0.14.1** · **Nimble Rivet**
 
 ClinkLock runs offline. Nimble Rivet does not collect, transmit, sell or share personal data through the game. It uses no account, analytics service, advertising network or advertising identifier.
 

@@ -110,7 +110,7 @@ def main():
    index=ROOT/('privacy.html' if lang=='ru' else 'en-privacy.html')
    if index not in pages or switches[lang] not in pages[index].refs:errors.append(f'{name}: missing privacy index link')
   article=path.read_text().split('<article')[-1].split('</article>')[0]
-  for required in ('ClinkLock 0.13.0','Nimble Rivet','mailto:nimblerivet@gmail.com'):
+  for required in ('ClinkLock 0.14.1','Nimble Rivet','mailto:nimblerivet@gmail.com'):
    if required not in article:errors.append(f'{name}: missing {required}')
  if len(pages)!=13+len(ps)+len(CLINKLOCK):errors.append(f'Expected {13+len(ps)+len(CLINKLOCK)} HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))

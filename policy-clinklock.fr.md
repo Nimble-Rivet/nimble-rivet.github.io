@@ -1,6 +1,6 @@
 # Politique de confidentialité de ClinkLock
 
-**ClinkLock 0.13.0** · **Nimble Rivet**
+**ClinkLock 0.14.1** · **Nimble Rivet**
 
 ClinkLock fonctionne hors ligne. Nimble Rivet ne collecte, ne transmet, ne vend et ne partage aucune donnée personnelle via le jeu. Le jeu ne fait appel à aucun compte, service d’analyse, réseau publicitaire ou identifiant publicitaire.
 
