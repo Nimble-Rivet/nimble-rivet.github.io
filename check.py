@@ -76,24 +76,26 @@ def main():
    source=p.read_text()
    for required in ('Nimble Rivet','nimblerivet@gmail.com'):
     if required not in source:errors.append(f'{p.relative_to(ROOT)}: missing {required}')
- ps={'ru':'/privacy-paintscanner.html','en':'/en-privacy-paintscanner.html'}
- ps_urls={lang:'https://'+DOMAIN+link for lang,link in ps.items()}
- for lang,link in ps.items():
-  path=ROOT/link.lstrip('/')
-  page=pages.get(path)
-  if page is None:
-   errors.append(f'Missing policy {link}')
-   continue
-  if page.lang!=lang or page.current!=[lang] or page.languages!=ps:
-   errors.append(f'{link}: incorrect language selection or switch')
-  if page.canonical!=[ps_urls[lang]] or page.alternates!={**ps_urls,'x-default':ps_urls['ru']}:
-   errors.append(f'{link}: incorrect canonical or translation link')
-  index=ROOT/('privacy.html' if lang=='ru' else 'en-privacy.html')
-  if index not in pages or link not in pages[index].refs:errors.append(f'{link}: missing privacy index link')
-  if sitemap.count(ps_urls[lang])!=1:errors.append(f'{link}: missing or duplicate sitemap link')
-  article=path.read_text().split('<article')[-1].split('</article>')[0]
-  for required in ('PaintScanner','Nimble Rivet','mailto:nimblerivet@gmail.com'):
-   if required not in article:errors.append(f'{link}: missing {required}')
+ bilingual={'paintscanner':'PaintScanner','scoopstory':'Scoop Story 0.2.0'}
+ for slug,product in bilingual.items():
+  links={'ru':f'/privacy-{slug}.html','en':f'/en-privacy-{slug}.html'}
+  urls={lang:'https://'+DOMAIN+link for lang,link in links.items()}
+  for lang,link in links.items():
+   path=ROOT/link.lstrip('/')
+   page=pages.get(path)
+   if page is None:
+    errors.append(f'Missing policy {link}')
+    continue
+   if page.lang!=lang or page.current!=[lang] or page.languages!=links:
+    errors.append(f'{link}: incorrect language selection or switch')
+   if page.canonical!=[urls[lang]] or page.alternates!={**urls,'x-default':urls['ru']}:
+    errors.append(f'{link}: incorrect canonical or translation link')
+   index=ROOT/('privacy.html' if lang=='ru' else 'en-privacy.html')
+   if index not in pages or link not in pages[index].refs:errors.append(f'{link}: missing privacy index link')
+   if sitemap.count(urls[lang])!=1:errors.append(f'{link}: missing or duplicate sitemap link')
+   article=path.read_text().split('<article')[-1].split('</article>')[0]
+   for required in (product,'Nimble Rivet','mailto:nimblerivet@gmail.com'):
+    if required not in article:errors.append(f'{link}: missing {required}')
  rail={'ru':'/privacy-railyard.html','en':'/en-privacy-railyard.html'}
  rail_urls={lang:'https://'+DOMAIN+link for lang,link in rail.items()}
  for lang,link in rail.items():
@@ -132,7 +134,7 @@ def main():
    article=path.read_text().split('<article')[-1].split('</article>')[0]
    for required in (GAMES[slug],'Nimble Rivet','mailto:nimblerivet@gmail.com'):
     if required not in article:errors.append(f'{name}: missing {required}')
- if len(pages)!=13+len(ps)+len(rail)+sum(map(len,GAME_PAGES.values())):errors.append(f'Expected {13+len(ps)+len(rail)+sum(map(len,GAME_PAGES.values()))} HTML pages; got {len(pages)}')
+ if len(pages)!=13+2*len(bilingual)+len(rail)+sum(map(len,GAME_PAGES.values())):errors.append(f'Expected {13+2*len(bilingual)+len(rail)+sum(map(len,GAME_PAGES.values()))} HTML pages; got {len(pages)}')
  if errors:raise SystemExit('\n'.join(errors))
  print(f'PASS: {len(pages)} pages; {checked} internal links/assets; sitemap, image descriptions, policies, language attributes and headings.')
 
